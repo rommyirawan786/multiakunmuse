@@ -1,0 +1,22 @@
+{
+  "name": "multi-akun",
+  "productName": "Multi Akun",
+  "version": "1.0.1",
+  "description": "Kelola banyak akun dengan sesi terpisah, tanpa batas jumlah akun.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.multiakun.app",
+    "productName": "Multi Akun",
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "files": ["src/**/*", "config.json", "package.json"]
+  }
+}
