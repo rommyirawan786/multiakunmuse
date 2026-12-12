@@ -1,7 +1,7 @@
 {
   "name": "multi-akun",
   "productName": "Multi Akun",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Kelola banyak akun dengan sesi terpisah, tanpa batas jumlah akun.",
   "main": "src/main.js",
   "scripts": {

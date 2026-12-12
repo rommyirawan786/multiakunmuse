@@ -33,6 +33,13 @@
   button.pri { flex:1; background:var(--accent); color:#0E1A1A; border:0; border-radius:7px; padding:9px; font:inherit; font-weight:650; cursor:pointer; }
   button.pri:hover { filter:brightness(1.08); }
   button.sec { background:none; border:1px solid var(--line); color:var(--muted); border-radius:7px; padding:9px 12px; font:inherit; cursor:pointer; }
+  .tools { display:flex; gap:8px; margin-top:10px; }
+  .sm { padding:5px 10px !important; font-size:12.5px; }
+  .chk { display:flex; align-items:center; gap:7px; margin-top:9px; color:var(--muted); font-size:12px; cursor:pointer; }
+  .chk input { width:auto; }
+  #status { margin-top:7px; min-height:18px; font-size:12px; color:var(--accent); }
+  #status.err { color:var(--danger); }
+  .pw { display:flex; gap:6px; }
   main { margin-left:300px; height:100%; display:grid; place-items:center; color:var(--muted); text-align:center; padding:40px; }
   main p { max-width:340px; margin:6px 0 0; }
   main strong { color:var(--text); font-size:17px; }
@@ -40,12 +47,18 @@
 </head>
 <body>
 <aside>
-  <header><h1 id="appname">Multi Akun</h1><div id="count"></div></header>
+  <header><h1 id="appname">Multi Akun</h1><div id="count"></div>
+    <div class="tools"><button class="sec sm" id="imp" type="button">Impor</button><button class="sec sm" id="expall" type="button">Ekspor semua</button></div>
+    <label class="chk"><input type="checkbox" id="withSecret" checked> Sertakan email &amp; sandi saat ekspor</label>
+    <div id="status" role="status"></div>
+  </header>
   <div id="list"></div>
   <form id="f" autocomplete="off">
     <h2 id="ftitle">Tambah akun</h2>
     <input id="name" placeholder="Nama akun, mis. Toko Utama" required>
     <input id="url" placeholder="Alamat situs, mis. instagram.com">
+    <input id="email" placeholder="Email atau username (opsional)">
+    <div class="pw"><input id="password" type="password" placeholder="Sandi (opsional)"><button class="sec sm" id="showpw" type="button">Lihat</button></div>
     <input id="proxy" placeholder="Proxy (opsional), mis. http://1.2.3.4:8080">
     <div class="row"><button class="pri" id="save" type="submit">Tambah akun</button><button class="sec" id="cancel" type="button" hidden>Batal</button></div>
   </form>
