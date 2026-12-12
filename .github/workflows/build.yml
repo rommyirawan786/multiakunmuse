@@ -1,0 +1,30 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: "Nama aplikasi (kosongkan untuk memakai nama di config.json)"
+        required: false
+        default: ""
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ganti nama aplikasi
+        shell: bash
+        env:
+          APP_NAME: ${{ inputs.app_name }}
+        run: |
+          if [ -n "$APP_NAME" ]; then node set-name.js "$APP_NAME"; fi
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-windows
+          path: dist/*.exe
